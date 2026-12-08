@@ -1,0 +1,534 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+    pdftitle={Jackson Chapter 8: Solved Problems (8.1 and 8.2)},
+    pdfauthor={Graduate Electrodynamics}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Classical Electrodynamics (Jackson, 3rd Ed.)}
+\rhead{\small Chapter 8 — Solved Problems}
+\cfoot{\thepage}
+
+\definecolor{boxbg}{RGB}{245,248,252}
+\definecolor{boxborder}{RGB}{55,95,155}
+
+\newcommand{\resultbox}[1]{%
+    \begin{center}
+    \fcolorbox{boxborder}{boxbg}{%
+        \begin{minipage}{0.92\textwidth}
+        \vspace{4pt}
+        #1
+        \vspace{4pt}
+        \end{minipage}
+    }
+    \end{center}
+}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries Classical Electrodynamics — Chapter 8: Solved Problems}\\[6pt]
+    {\large\itshape Problems 8.1 and 8.2}\\[4pt]
+    {\small Reference: J.\,D.\ Jackson, \textit{Classical Electrodynamics}, 3rd Edition (1998), SI Units}
+\end{center}
+
+\vspace{6pt}
+\hrule
+\vspace{12pt}
+
+% ==============================================================================
+% PROBLEM 8.1
+% ==============================================================================
+\section{Problem 8.1: Radiation Pressure and Surface Forces on a Good Conductor}
+
+\subsection*{Problem Statement}
+Consider the electric and magnetic fields in the surface region of an excellent conductor in the approximation of Section 8.1, where the skin depth $\delta$ is very small compared to the radii of curvature of the surface or the scale of significant spatial variation of the fields just outside.
+\begin{enumerate}
+    \item[(a)] For a single-frequency component, show that the magnetic field $\mathbf{H}$ and the current density $\mathbf{J}$ are such that $\mathbf{f}$, the time-averaged force per unit area at the surface from the conduction current, is given by
+    \[
+        \mathbf{f} = -\mathbf{n}\,\frac{\mu_c}{4}\,|\mathbf{H}_\parallel|^2,
+    \]
+    where $\mathbf{H}_\parallel$ is the peak parallel component of magnetic field at the surface, $\mu_c$ is the magnetic permeability of the conductor, and $\mathbf{n}$ is the outward normal at the surface.
+    \item[(b)] If the magnetic permeability $\mu$ outside the surface is different from $\mu_c$, is there an additional magnetic force per unit area? What about electric forces?
+    \item[(c)] Assume that the fields are a superposition of different frequencies (all high enough that the approximations still hold). Show that the time-averaged force takes the same form as in part (a) with $|\mathbf{H}_\parallel|^2$ replaced by $2\langle |\mathbf{H}_\parallel|^2 \rangle$, where the angle brackets $\langle \cdots \rangle$ mean time average.
+\end{enumerate}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.05]
+    % Conductor region (zeta >= 0)
+    \fill[gray!18] (-3.2,-2.2) rectangle (3.2,0);
+    \draw[thick] (-3.2,0) -- (3.2,0);
+    \node[anchor=west] at (-3.0,-1.8) {\small Conductor ($\sigma, \mu_c, \delta$)};
+    \node[anchor=west] at (-3.0,1.4) {\small Exterior medium ($\mu, \epsilon$)};
+    % Outward normal n
+    \draw[->, very thick, black] (0,0) -- (0,1.3) node[right] {$\mathbf{n}$};
+    % Inward depth zeta
+    \draw[->, thick, dashed] (2.4,0) -- (2.4,-1.5) node[right] {$\zeta$};
+    \node at (2.4,0.22) {\scriptsize $\zeta = 0$};
+    % H_parallel
+    \draw[->, very thick, red!75!black] (0,0) -- (1.8,0.0) node[above] {$\mathbf{H}_\parallel$};
+    % J inside skin depth
+    \draw[->, thick, blue!75!black] (0,-0.45) -- (-0.9,-0.75) node[left] {$\mathbf{J}(\zeta) \propto \mathbf{n} \times \mathbf{H}_\parallel$};
+    % Force f
+    \draw[->, very thick, green!50!black] (-1.3,0) -- (-1.3,-1.1) node[below] {$\mathbf{f} \parallel -\mathbf{n}$};
+\end{tikzpicture}
+\caption{Local geometry at the surface of a good conductor with outward unit normal $\mathbf{n}$ and inward depth coordinate $\zeta \ge 0$.}
+\end{figure}
+
+\subsection{Part (a): Time-Averaged Force from Conduction Current}
+
+Let $\mathbf{n}$ be the unit outward normal pointing from the conductor into the exterior medium, and let $\zeta \ge 0$ be the inward normal coordinate into the conductor, so that $\nabla \approx -\mathbf{n}\,\partial/\partial\zeta$ in the boundary-layer approximation of Section 8.1.
+
+For a single-frequency component with time dependence $e^{-i\omega t}$, we write the physical fields as $\mathbf{H}(\mathbf{r}, t) = \operatorname{Re}[\mathbf{H}(\mathbf{r}) e^{-i\omega t}]$ and $\mathbf{J}(\mathbf{r}, t) = \operatorname{Re}[\mathbf{J}(\mathbf{r}) e^{-i\omega t}]$. Inside a good conductor ($\sigma \gg \omega \epsilon_c$), the magnetic field decays exponentially with skin depth $\delta = \sqrt{2/(\omega\mu_c\sigma)}$:
+\begin{equation}
+    \mathbf{H}_c(\zeta) = \mathbf{H}_\parallel e^{-(1-i)\zeta/\delta}, \qquad
+    \mathbf{B}_c(\zeta) = \mu_c \mathbf{H}_c(\zeta) = \mu_c \mathbf{H}_\parallel e^{-(1-i)\zeta/\delta}, \label{eq:81_Hc}
+\end{equation}
+where $\mathbf{H}_\parallel$ is the peak complex phasor of the tangential magnetic field at $\zeta = 0$ (satisfying $\mathbf{n}\cdot\mathbf{H}_\parallel = 0$). Neglecting displacement current in Amp\`ere's law inside the conductor, the current density is
+\begin{equation}
+    \mathbf{J}(\zeta) = \nabla \times \mathbf{H}_c(\zeta) = -\mathbf{n} \times \frac{\partial \mathbf{H}_c}{\partial \zeta}
+    = \frac{1-i}{\delta}\left(\mathbf{n} \times \mathbf{H}_\parallel\right) e^{-(1-i)\zeta/\delta}. \label{eq:81_J}
+\end{equation}
+
+The instantaneous Lorentz force per unit volume on the conduction current is $\mathbf{F}_{\text{vol}}(\zeta, t) = \mathbf{J}(\zeta, t) \times \mathbf{B}_c(\zeta, t)$. For time-harmonic fields, the time-averaged cross product is $\langle \mathbf{A}(t) \times \mathbf{C}(t) \rangle = \frac{1}{2}\operatorname{Re}(\mathbf{A} \times \mathbf{C}^*)$. Substituting \eqref{eq:81_Hc} and \eqref{eq:81_J}:
+\[
+    \langle \mathbf{F}_{\text{vol}}(\zeta) \rangle
+    = \frac{\mu_c}{2}\operatorname{Re}\!\left[\mathbf{J}(\zeta) \times \mathbf{H}_c^*(\zeta)\right]
+    = \frac{\mu_c}{2}\operatorname{Re}\!\left[\frac{1-i}{\delta}\left((\mathbf{n} \times \mathbf{H}_\parallel) \times \mathbf{H}_\parallel^*\right) e^{-2\zeta/\delta}\right].
+\]
+Using the vector identity $(\mathbf{A} \times \mathbf{B}) \times \mathbf{C} = \mathbf{B}(\mathbf{A}\cdot\mathbf{C}) - \mathbf{A}(\mathbf{B}\cdot\mathbf{C})$ together with $\mathbf{n} \cdot \mathbf{H}_\parallel^* = 0$ and $\mathbf{H}_\parallel \cdot \mathbf{H}_\parallel^* = |\mathbf{H}_\parallel|^2$:
+\[
+    (\mathbf{n} \times \mathbf{H}_\parallel) \times \mathbf{H}_\parallel^*
+    = \mathbf{H}_\parallel(\mathbf{n}\cdot\mathbf{H}_\parallel^*) - \mathbf{n}(\mathbf{H}_\parallel \cdot \mathbf{H}_\parallel^*)
+    = -\mathbf{n}\,|\mathbf{H}_\parallel|^2.
+\]
+Since $\operatorname{Re}(1-i) = 1$, the time-averaged force density is
+\[
+    \langle \mathbf{F}_{\text{vol}}(\zeta) \rangle = -\mathbf{n}\,\frac{\mu_c}{2\delta}\,|\mathbf{H}_\parallel|^2 e^{-2\zeta/\delta}.
+\]
+Integrating over the depth $\zeta \in [0, \infty)$ gives the time-averaged force per unit area:
+\[
+    \mathbf{f} = \int_0^\infty \langle \mathbf{F}_{\text{vol}}(\zeta) \rangle \, d\zeta
+    = -\mathbf{n}\,\frac{\mu_c}{2\delta}\,|\mathbf{H}_\parallel|^2 \int_0^\infty e^{-2\zeta/\delta}\, d\zeta
+    = -\mathbf{n}\,\frac{\mu_c}{2\delta}\,|\mathbf{H}_\parallel|^2 \left(\frac{\delta}{2}\right)
+    = -\mathbf{n}\,\frac{\mu_c}{4}\,|\mathbf{H}_\parallel|^2.
+\]
+\resultbox{%
+    \[
+        \mathbf{f} = -\mathbf{n}\,\frac{\mu_c}{4}\,|\mathbf{H}_\parallel|^2.
+    \]
+}
+The negative sign indicates that the magnetic radiation pressure pushes inward on the conductor surface.
+
+\subsection{Part (b): Additional Magnetic Force (\texorpdfstring{$\mu \ne \mu_c$}{mu != mu\_c}) and Electric Forces}
+
+\paragraph{Additional magnetic force when $\mu \ne \mu_c$.}
+Yes, there is an additional magnetic force per unit area at the interface whenever $\mu \ne \mu_c$, arising from the discontinuity in magnetic permeability (equivalently, the force on the magnetization at the boundary).
+
+We can see this in two equivalent ways:
+\begin{enumerate}
+    \item \textbf{Maxwell stress tensor:} In a linear magnetic medium of permeability $\mu$, the magnetic Maxwell stress tensor is $T_{ij}^{(M)} = \mu H_i H_j - \frac{1}{2}\mu H^2 \delta_{ij}$. Applying the stress tensor to a thin pillbox spanning from deep inside the conductor ($\zeta \gg \delta$, where the fields vanish) to just outside the surface ($\zeta = 0^-$, where $\mathbf{H} \approx \mathbf{H}_\parallel$ since the normal component $H_n$ is $O(k\delta)H_\parallel$ in the Section 8.1 approximation), the \emph{total} time-averaged magnetic force per unit area on the conductor is
+    \[
+        \mathbf{f}_{\text{total}}^{(M)} = \langle \mathbf{T}_{\text{out}}^{(M)} \cdot \mathbf{n} \rangle
+        = \left\langle -\frac{1}{2}\mu H_\parallel^2(t) \right\rangle \mathbf{n}
+        = -\mathbf{n}\,\frac{\mu}{4}\,|\mathbf{H}_\parallel|^2.
+    \]
+    Subtracting the conduction-current force $\mathbf{f}_{\text{cond}} = -\mathbf{n}\frac{\mu_c}{4}|\mathbf{H}_\parallel|^2$ from Part (a) leaves the additional interface force:
+    \[
+        \mathbf{f}_{\text{add}}^{(M)} = \mathbf{f}_{\text{total}}^{(M)} - \mathbf{f}_{\text{cond}}
+        = -\mathbf{n}\,\frac{\mu - \mu_c}{4}\,|\mathbf{H}_\parallel|^2
+        = \mathbf{n}\,\frac{\mu_c - \mu}{4}\,|\mathbf{H}_\parallel|^2.
+    \]
+    \item \textbf{Helmholtz force density:} For a linear medium with spatially varying permeability $\mu(\mathbf{r})$, $\nabla \cdot \mathbf{T}^{(M)} = \mathbf{J}_{\text{free}} \times \mathbf{B} - \frac{1}{2} H^2 \nabla\mu$. Across the interface $\zeta = 0$, $\nabla\mu = \mathbf{n}(\mu - \mu_c)\delta(\zeta)$, while $\mathbf{H}_\parallel$ is continuous. Integrating $-\frac{1}{2}H^2\nabla\mu$ across $\zeta = 0$ and time-averaging yields the same $\mathbf{f}_{\text{add}}^{(M)} = -\mathbf{n}\frac{\mu - \mu_c}{4}|\mathbf{H}_\parallel|^2$.
+\end{enumerate}
+
+\paragraph{Electric forces.}
+Yes, if there is a normal component of the electric field $E_n = \mathbf{n}\cdot\mathbf{E}_{\text{out}}$ just outside the conductor, there is an \emph{outward} electric force per unit area on the induced surface charge $\sigma_s = \mathbf{n}\cdot\mathbf{D}_{\text{out}} = \epsilon E_n$ (where $\epsilon$ is the permittivity outside).
+
+From the electric Maxwell stress tensor $T_{ij}^{(E)} = \epsilon E_i E_j - \frac{1}{2}\epsilon E^2 \delta_{ij}$ just outside the surface (neglecting the tangential field $E_\parallel \sim O(\omega\mu_c\delta)\,H_\parallel$, which is suppressed by $O(\delta/\lambda)$ relative to $E_n$):
+\[
+    \mathbf{f}^{(E)} = \langle \mathbf{T}_{\text{out}}^{(E)} \cdot \mathbf{n} \rangle
+    = \left\langle \epsilon E_n^2(t) - \frac{1}{2}\epsilon E_n^2(t) \right\rangle \mathbf{n}
+    = +\mathbf{n}\,\frac{\epsilon}{4}\,|E_n|^2.
+\]
+(Equivalently, the surface charge $\sigma_s$ experiences the average field $\frac{1}{2}E_n\mathbf{n}$, which gives $\mathbf{f}^{(E)} = \langle \frac{1}{2}\sigma_s(t)E_n(t) \rangle \mathbf{n} = +\mathbf{n}\frac{\epsilon}{4}|E_n|^2$.) Unlike the inward magnetic pressure, the electric force pulls \emph{outward} on the conductor surface.
+
+\subsection{Part (c): Superposition of Different Frequencies}
+
+Suppose the tangential magnetic field at the surface is a superposition of distinct frequencies $\omega_\alpha > 0$ (all high enough that the skin-depth approximation holds):
+\[
+    \mathbf{H}_\parallel(t) = \operatorname{Re}\sum_\alpha \mathbf{H}_{\parallel,\alpha} e^{-i\omega_\alpha t}
+    = \frac{1}{2}\sum_\alpha \left(\mathbf{H}_{\parallel,\alpha} e^{-i\omega_\alpha t} + \mathbf{H}_{\parallel,\alpha}^* e^{i\omega_\alpha t}\right).
+\]
+By linearity, each frequency component $\omega_\alpha$ penetrates the conductor with its own skin depth $\delta_\alpha = \sqrt{2/(\omega_\alpha\mu_c\sigma)}$:
+\[
+    \mathbf{H}_c(\zeta, t) = \operatorname{Re}\sum_\alpha \mathbf{H}_{\parallel,\alpha} e^{-(1-i)\zeta/\delta_\alpha - i\omega_\alpha t}, \qquad
+    \mathbf{J}(\zeta, t) = \operatorname{Re}\sum_\beta \frac{1-i}{\delta_\beta}\left(\mathbf{n} \times \mathbf{H}_{\parallel,\beta}\right) e^{-(1-i)\zeta/\delta_\beta - i\omega_\beta t}.
+\]
+When we compute the time average of $\mathbf{F}_{\text{vol}}(\zeta, t) = \mu_c \mathbf{J}(\zeta, t) \times \mathbf{H}_c(\zeta, t)$ over a time interval long compared to all beat periods $2\pi/|\omega_\alpha - \omega_\beta|$ ($\alpha \ne \beta$), all cross-frequency terms oscillate as $e^{\pm i(\omega_\alpha \pm \omega_\beta)t}$ and average to zero. Only the diagonal ($\alpha = \beta$) terms survive:
+\[
+    \langle \mathbf{F}_{\text{vol}}(\zeta, t) \rangle
+    = \sum_\alpha \frac{\mu_c}{2}\operatorname{Re}\!\left[\mathbf{J}_\alpha(\zeta) \times \mathbf{H}_{c,\alpha}^*(\zeta)\right]
+    = -\mathbf{n}\sum_\alpha \frac{\mu_c}{2\delta_\alpha}\,|\mathbf{H}_{\parallel,\alpha}|^2 e^{-2\zeta/\delta_\alpha}.
+\]
+Integrating over $\zeta \in [0, \infty)$ term by term yields
+\begin{equation}
+    \mathbf{f} = \int_0^\infty \langle \mathbf{F}_{\text{vol}}(\zeta, t) \rangle \, d\zeta
+    = -\mathbf{n}\,\frac{\mu_c}{4}\sum_\alpha |\mathbf{H}_{\parallel,\alpha}|^2. \label{eq:81_f_sum}
+\end{equation}
+Now compute the time average of the squared instantaneous field $|\mathbf{H}_\parallel(t)|^2 = \mathbf{H}_\parallel(t)\cdot\mathbf{H}_\parallel(t)$:
+\[
+    \langle |\mathbf{H}_\parallel(t)|^2 \rangle
+    = \frac{1}{4}\sum_{\alpha,\beta} \left\langle \left(\mathbf{H}_{\parallel,\alpha} e^{-i\omega_\alpha t} + \mathbf{H}_{\parallel,\alpha}^* e^{i\omega_\alpha t}\right)\cdot \left(\mathbf{H}_{\parallel,\beta} e^{-i\omega_\beta t} + \mathbf{H}_{\parallel,\beta}^* e^{i\omega_\beta t}\right) \right\rangle.
+\]
+Again, all terms with $\alpha \ne \beta$ and all $e^{\pm 2i\omega_\alpha t}$ terms time-average to zero, leaving
+\[
+    \langle |\mathbf{H}_\parallel|^2 \rangle
+    = \frac{1}{4}\sum_\alpha \left(\mathbf{H}_{\parallel,\alpha}\cdot\mathbf{H}_{\parallel,\alpha}^* + \mathbf{H}_{\parallel,\alpha}^*\cdot\mathbf{H}_{\parallel,\alpha}\right)
+    = \frac{1}{2}\sum_\alpha |\mathbf{H}_{\parallel,\alpha}|^2
+    \implies \sum_\alpha |\mathbf{H}_{\parallel,\alpha}|^2 = 2\langle |\mathbf{H}_\parallel|^2 \rangle.
+\]
+Substituting this into \eqref{eq:81_f_sum} gives
+\resultbox{%
+    \[
+        \mathbf{f} = -\mathbf{n}\,\frac{\mu_c}{4}\left(2\langle |\mathbf{H}_\parallel|^2 \rangle\right) = -\mathbf{n}\,\frac{\mu_c}{2}\langle |\mathbf{H}_\parallel|^2 \rangle,
+    \]
+}
+which has the exact same form as Part (a) with $|\mathbf{H}_\parallel|^2$ replaced by $2\langle |\mathbf{H}_\parallel|^2 \rangle$.
+
+\newpage
+
+% ==============================================================================
+% PROBLEM 8.2
+% ==============================================================================
+\section{Problem 8.2: Coaxial Transmission Line (TEM Mode)}
+
+\subsection*{Problem Statement}
+A transmission line consists of two concentric circular metal cylinders of inner radius $a$ and outer radius $b$ ($a < b$), each with conductivity $\sigma$ and skin depth $\delta$, separated by a uniform lossless dielectric with permeability $\mu$ and permittivity $\epsilon$. A transverse electromagnetic (TEM) mode propagates along the line (in the $+z$ direction). Section 8.1 applies.
+\begin{enumerate}
+    \item[(a)] Show that the time-averaged power flow along the line is
+    \[
+        P = \sqrt{\frac{\mu}{\epsilon}}\,\pi a^2 |H_0|^2 \ln\left(\frac{b}{a}\right),
+    \]
+    where $H_0$ is the peak value of the azimuthal magnetic field at the surface of the inner conductor.
+    \item[(b)] Show that the transmitted power is attenuated along the line as $P(z) = P_0 e^{-2\gamma z}$, where
+    \[
+        \gamma = \frac{1}{2\sigma\delta}\sqrt{\frac{\epsilon}{\mu}}\,\frac{\dfrac{1}{a} + \dfrac{1}{b}}{\ln(b/a)}.
+    \]
+    \item[(c)] The characteristic impedance $Z_0$ of the line is defined as the ratio of the voltage between the cylinders to the axial current flowing in one of them at any position $z$. Show that for this line
+    \[
+        Z_0 = \frac{1}{2\pi}\sqrt{\frac{\mu}{\epsilon}}\ln\left(\frac{b}{a}\right).
+    \]
+    \item[(d)] Show that the series resistance and inductance per unit length of the line are
+    \[
+        R = \frac{1}{2\pi\sigma\delta}\left(\frac{1}{a} + \frac{1}{b}\right), \qquad
+        L = \left\{\frac{\mu}{2\pi}\ln\left(\frac{b}{a}\right) + \frac{\mu_c \delta}{4\pi}\left(\frac{1}{a} + \frac{1}{b}\right)\right\},
+    \]
+    where $\mu_c$ is the permeability of the conductor. The correction to the inductance comes from the penetration of the flux into the conductors by a distance of order $\delta$.
+\end{enumerate}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.1]
+    % Outer conductor cross-section
+    \fill[gray!20] (0,0) circle (2.25);
+    \fill[white] (0,0) circle (1.95);
+    \draw[thick] (0,0) circle (2.25);
+    \draw[thick] (0,0) circle (1.95);
+    % Inner conductor
+    \fill[gray!35] (0,0) circle (0.75);
+    \draw[thick] (0,0) circle (0.75);
+    % Radii
+    \draw[->, thick] (0,0) -- (0.75,0) node[midway, below] {$a$};
+    \draw[->, thick] (0,0) -- (150:1.95) node[midway, above right] {$b$};
+    % E field (radial)
+    \foreach \ang in {35, 105, 215, 285} {
+        \draw[->, blue!75!black, thick] (\ang:0.85) -- (\ang:1.82);
+    }
+    \node[blue!75!black] at (35:1.45) [above left] {$\mathbf{E}_\rho$};
+    % H field (azimuthal)
+    \draw[->, red!75!black, thick, dashed] (1.35,0) arc (0:330:1.35);
+    \node[red!75!black] at (-55:1.58) {$\mathbf{H}_\phi$};
+    % Labels
+    \node at (0,-2.6) {\small Cross-section ($z = \text{const.}$): $\mathbf{E} = E_\rho \hat{\boldsymbol{\rho}}$, $\mathbf{H} = H_\phi \hat{\boldsymbol{\phi}}$, $\mathbf{S} \parallel +\hat{\mathbf{z}}$ (out of page)};
+    \node at (0,0) [above=2pt] {\scriptsize $\sigma,\delta$};
+    \node at (2.5, 1.3) {\scriptsize Dielectric ($\mu,\epsilon$)};
+    \draw[->, thin] (2.1,1.15) -- (1.6,0.9);
+\end{tikzpicture}
+\caption{Cross-sectional geometry of the coaxial transmission line.}
+\end{figure}
+
+\subsection{Electromagnetic Fields of the TEM Mode}
+
+We work in cylindrical coordinates $(\rho, \phi, z)$ and assume harmonic time dependence $e^{-i\omega t}$ for all complex field phasors:
+\[
+    \mathbf{E}(\mathbf{r}, t) = \operatorname{Re}\!\left[\mathbf{E}(\mathbf{r}) e^{-i\omega t}\right], \qquad
+    \mathbf{H}(\mathbf{r}, t) = \operatorname{Re}\!\left[\mathbf{H}(\mathbf{r}) e^{-i\omega t}\right].
+\]
+In the uniform, source-free, lossless dielectric region $a < \rho < b$, Maxwell's equations take the form
+\begin{align}
+    \nabla \cdot \mathbf{E} &= 0, & \nabla \cdot \mathbf{H} &= 0, \label{eq:div} \\
+    \nabla \times \mathbf{E} &= i\omega\mu \mathbf{H}, & \nabla \times \mathbf{H} &= -i\omega\epsilon \mathbf{E}. \label{eq:curl}
+\end{align}
+For a TEM wave propagating in the $+z$ direction, the longitudinal field components vanish identically:
+\[
+    E_z = 0, \qquad H_z = 0,
+\]
+and the fields have $z$-dependence $e^{ikz}$, where $k$ is the propagation wavenumber. By the axial symmetry of the coaxial cylinders, the fundamental TEM mode is independent of the azimuthal angle $\phi$, so $\partial / \partial \phi = 0$.
+
+Writing out the curl of $\mathbf{E}$ and $\mathbf{H}$ explicitly in cylindrical coordinates with $E_z = H_z = 0$ and $\partial/\partial\phi = 0$:
+\begin{align}
+    \nabla \times \mathbf{E} &= -\frac{\partial E_\phi}{\partial z}\hat{\boldsymbol{\rho}} + \frac{\partial E_\rho}{\partial z}\hat{\boldsymbol{\phi}} + \frac{1}{\rho}\frac{\partial(\rho E_\phi)}{\partial \rho}\hat{\mathbf{z}} = i\omega\mu \left(H_\rho \hat{\boldsymbol{\rho}} + H_\phi \hat{\boldsymbol{\phi}}\right), \label{eq:curlE_cyl} \\
+    \nabla \times \mathbf{H} &= -\frac{\partial H_\phi}{\partial z}\hat{\boldsymbol{\rho}} + \frac{\partial H_\rho}{\partial z}\hat{\boldsymbol{\phi}} + \frac{1}{\rho}\frac{\partial(\rho H_\phi)}{\partial \rho}\hat{\mathbf{z}} = -i\omega\epsilon \left(E_\rho \hat{\boldsymbol{\rho}} + E_\phi \hat{\boldsymbol{\phi}}\right). \label{eq:curlH_cyl}
+\end{align}
+Furthermore, the boundary conditions at the perfectly conducting (to zeroth order in loss) cylinder surfaces $\rho = a$ and $\rho = b$ require the tangential electric field $E_\phi$ to vanish at $\rho = a, b$. Examining the $z$-component of \eqref{eq:curlE_cyl}:
+\[
+    \frac{1}{\rho}\frac{\partial(\rho E_\phi)}{\partial \rho} = 0 \implies \rho E_\phi = \text{const.}
+\]
+Since $E_\phi(a) = E_\phi(b) = 0$, we must have $E_\phi = 0$ everywhere in $a < \rho < b$. Substituting $E_\phi = 0$ into the $\hat{\boldsymbol{\rho}}$-component of \eqref{eq:curlE_cyl} gives $i\omega\mu H_\rho = 0$, so $H_\rho = 0$ as well.
+
+Thus, only $E_\rho$ and $H_\phi$ are non-zero. Now examine the $z$-component of \eqref{eq:curlH_cyl}:
+\[
+    \frac{1}{\rho}\frac{\partial(\rho H_\phi)}{\partial \rho} = 0 \implies H_\phi(\rho, z) = \frac{C}{\rho} e^{ikz},
+\]
+where $C$ is a constant. We are given that $H_0$ is the peak value of the azimuthal magnetic field at the surface of the inner conductor ($\rho = a$), so $|H_\phi(a, z)| = |H_0|$. Writing $C = H_0 a$ (choosing the phase reference so that $H_0$ is real and positive if desired, while keeping $|H_0|^2$ explicit):
+\begin{equation}
+    H_\phi(\rho, z) = H_0 \frac{a}{\rho} e^{ikz}. \label{eq:Hphi}
+\end{equation}
+(Note that $\nabla \cdot \mathbf{H} = \frac{1}{\rho}\frac{\partial(\rho H_\rho)}{\partial\rho} + \frac{1}{\rho}\frac{\partial H_\phi}{\partial\phi} + \frac{\partial H_z}{\partial z} = 0$ is automatically satisfied.)
+
+Next, we substitute $\partial/\partial z = ik$ into the remaining non-trivial components of \eqref{eq:curlE_cyl} ($\hat{\boldsymbol{\phi}}$-component) and \eqref{eq:curlH_cyl} ($\hat{\boldsymbol{\rho}}$-component):
+\begin{align}
+    ik E_\rho &= i\omega\mu H_\phi \implies E_\rho = \frac{\omega\mu}{k} H_\phi, \label{eq:E_from_H1} \\
+    -ik H_\phi &= -i\omega\epsilon E_\rho \implies E_\rho = \frac{k}{\omega\epsilon} H_\phi. \label{eq:E_from_H2}
+\end{align}
+Equating the two ratios in \eqref{eq:E_from_H1} and \eqref{eq:E_from_H2} yields the dispersion relation for the TEM mode:
+\[
+    \frac{\omega\mu}{k} = \frac{k}{\omega\epsilon} \implies k^2 = \omega^2\mu\epsilon \implies k = \omega\sqrt{\mu\epsilon},
+\]
+which is identical to that of a plane wave in an unbounded dielectric $(\mu, \epsilon)$. Substituting $k = \omega\sqrt{\mu\epsilon}$ back into \eqref{eq:E_from_H2} gives the wave impedance $\eta \equiv \sqrt{\mu/\epsilon}$ and the electric field:
+\begin{equation}
+    E_\rho(\rho, z) = \sqrt{\frac{\mu}{\epsilon}} H_\phi(\rho, z) = \sqrt{\frac{\mu}{\epsilon}} H_0 \frac{a}{\rho} e^{ikz}. \label{eq:Erho}
+\end{equation}
+It is immediate to check that $\nabla \cdot \mathbf{E} = \frac{1}{\rho}\frac{\partial(\rho E_\rho)}{\partial\rho} = 0$ is satisfied.
+
+\subsection{Part (a): Time-Averaged Power Flow}
+
+For time-harmonic fields $\mathbf{E}(\mathbf{r}, t) = \operatorname{Re}[\mathbf{E}(\mathbf{r}) e^{-i\omega t}]$ and $\mathbf{H}(\mathbf{r}, t) = \operatorname{Re}[\mathbf{H}(\mathbf{r}) e^{-i\omega t}]$, the instantaneous Poynting vector is
+\[
+    \mathbf{S}(t) = \mathbf{E}(\mathbf{r}, t) \times \mathbf{H}(\mathbf{r}, t)
+    = \frac{1}{4}\left(\mathbf{E} e^{-i\omega t} + \mathbf{E}^* e^{i\omega t}\right) \times \left(\mathbf{H} e^{-i\omega t} + \mathbf{H}^* e^{i\omega t}\right).
+\]
+Averaging over one full period $T = 2\pi/\omega$, the oscillatory terms proportional to $e^{\pm 2i\omega t}$ integrate to zero, leaving the time-averaged Poynting vector:
+\[
+    \langle \mathbf{S} \rangle = \frac{1}{4}\left(\mathbf{E} \times \mathbf{H}^* + \mathbf{E}^* \times \mathbf{H}\right) = \frac{1}{2}\operatorname{Re}\!\left(\mathbf{E} \times \mathbf{H}^*\right).
+\]
+Substituting \eqref{eq:Hphi} and \eqref{eq:Erho}, we compute the cross product:
+\[
+    \mathbf{E} \times \mathbf{H}^* = \left(E_\rho \hat{\boldsymbol{\rho}}\right) \times \left(H_\phi^* \hat{\boldsymbol{\phi}}\right)
+    = E_\rho H_\phi^* \hat{\mathbf{z}}
+    = \left(\sqrt{\frac{\mu}{\epsilon}} H_0 \frac{a}{\rho} e^{ikz}\right)\left(H_0^* \frac{a}{\rho} e^{-ikz}\right) \hat{\mathbf{z}}
+    = \sqrt{\frac{\mu}{\epsilon}} |H_0|^2 \frac{a^2}{\rho^2} \hat{\mathbf{z}}.
+\]
+Since this expression is purely real, the time-averaged Poynting vector is
+\begin{equation}
+    \langle \mathbf{S} \rangle = \frac{1}{2}\sqrt{\frac{\mu}{\epsilon}} |H_0|^2 \frac{a^2}{\rho^2} \hat{\mathbf{z}}.
+\end{equation}
+The total time-averaged power $P$ flowing through the cross-section $A$ of the dielectric ($a \le \rho \le b$, $0 \le \phi < 2\pi$) is obtained by integrating $\langle \mathbf{S} \rangle \cdot \hat{\mathbf{z}}$ over the annular area $dA = \rho\,d\rho\,d\phi$:
+\begin{align*}
+    P &= \int_A \langle \mathbf{S} \rangle \cdot \hat{\mathbf{z}} \, dA \\
+      &= \int_0^{2\pi} d\phi \int_a^b \left(\frac{1}{2}\sqrt{\frac{\mu}{\epsilon}} |H_0|^2 \frac{a^2}{\rho^2}\right) \rho\, d\rho \\
+      &= 2\pi \cdot \frac{1}{2}\sqrt{\frac{\mu}{\epsilon}} |H_0|^2 a^2 \int_a^b \frac{d\rho}{\rho} \\
+      &= \sqrt{\frac{\mu}{\epsilon}}\,\pi a^2 |H_0|^2 \ln\left(\frac{b}{a}\right).
+\end{align*}
+\resultbox{%
+    \[
+        P = \sqrt{\frac{\mu}{\epsilon}}\,\pi a^2 |H_0|^2 \ln\left(\frac{b}{a}\right).
+    \]
+}
+
+\subsection{Part (b): Attenuation Along the Line}
+
+\subsubsection*{Skin Effect and Power Loss per Unit Area}
+Because the metal cylinders have finite (though large) conductivity $\sigma$, the tangential magnetic field penetrates a small distance—characterized by the skin depth $\delta$—into the conductor walls, inducing volume currents that dissipate energy via Joule heating.
+
+Consider a locally flat conductor surface with inward normal coordinate $\zeta \ge 0$ ($\zeta = 0$ at the dielectric-metal interface). Inside a good conductor ($\sigma \gg \omega \epsilon_c$, where $\epsilon_c$ is the conductor permittivity), displacement current is negligible in Amp\`ere's law:
+\[
+    \nabla \times \mathbf{H} \approx \mathbf{J} = \sigma \mathbf{E}, \qquad \nabla \times \mathbf{E} = i\omega\mu_c \mathbf{H}.
+\]
+Taking the curl of $\nabla \times \mathbf{H} = \sigma \mathbf{E}$ and using $\nabla \cdot \mathbf{H} = 0$:
+\[
+    \nabla \times (\nabla \times \mathbf{H}) = -\nabla^2 \mathbf{H} = \sigma (\nabla \times \mathbf{E}) = i\omega\mu_c \sigma \mathbf{H}
+    \implies \nabla^2 \mathbf{H} + i\omega\mu_c \sigma \mathbf{H} = 0.
+\]
+Because the fields vary much more rapidly normal to the surface ($\partial/\partial\zeta \sim 1/\delta$) than along the surface ($\partial/\partial z \sim k$), we may approximate $\nabla^2 \mathbf{H} \approx \partial^2 \mathbf{H}_\parallel / \partial \zeta^2$, where $\mathbf{H}_\parallel$ is the tangential magnetic field. Thus,
+\[
+    \frac{\partial^2 \mathbf{H}_\parallel}{\partial \zeta^2} + \frac{2i}{\delta^2} \mathbf{H}_\parallel = 0, \qquad \text{where } \delta = \sqrt{\frac{2}{\omega\mu_c\sigma}}.
+\]
+Noting that $\sqrt{-2i} = 1 - i$, the solution that decays into the conductor ($\zeta \to \infty$) and matches the surface field $\mathbf{H}_\parallel(0)$ at $\zeta = 0$ is
+\[
+    \mathbf{H}_\parallel(\zeta) = \mathbf{H}_\parallel(0)\, e^{-(1-i)\zeta/\delta}.
+\]
+Let $\hat{\mathbf{n}}$ be the unit normal pointing \emph{out of} the conductor into the dielectric (so $\partial/\partial\zeta = -\hat{\mathbf{n}}\cdot\nabla$). The current density inside the conductor is
+\[
+    \mathbf{J}(\zeta) = \nabla \times \mathbf{H}_\parallel(\zeta) = (-\hat{\mathbf{n}}) \times \frac{\partial \mathbf{H}_\parallel}{\partial \zeta}
+    = \frac{1-i}{\delta}\left(\hat{\mathbf{n}} \times \mathbf{H}_\parallel(0)\right) e^{-(1-i)\zeta/\delta}.
+\]
+The time-averaged Joule power dissipated per unit volume is $\langle \mathbf{J} \cdot \mathbf{E} \rangle_{\text{avg}} = \frac{1}{2}\operatorname{Re}(\mathbf{J}\cdot\mathbf{E}^*) = \frac{1}{2\sigma}|\mathbf{J}(\zeta)|^2$. Integrating over the depth $\zeta \in [0, \infty)$ gives the power dissipated per unit surface area:
+\begin{align*}
+    \frac{dP_{\text{loss}}}{dA} &= \int_0^\infty \frac{1}{2\sigma} |\mathbf{J}(\zeta)|^2 \, d\zeta \\
+    &= \frac{1}{2\sigma} \frac{|1-i|^2}{\delta^2} |\mathbf{H}_\parallel(0)|^2 \int_0^\infty e^{-2\zeta/\delta}\, d\zeta \\
+    &= \frac{1}{2\sigma} \frac{2}{\delta^2} |\mathbf{H}_\parallel(0)|^2 \left(\frac{\delta}{2}\right)
+    = \frac{1}{2\sigma\delta} |\mathbf{H}_\parallel(0)|^2.
+\end{align*}
+(Equivalently, $\frac{dP_{\text{loss}}}{dA} = \frac{1}{2} R_s |\mathbf{H}_\parallel(0)|^2$ with surface resistance $R_s = \frac{1}{\sigma\delta}$.)
+
+\subsubsection*{Power Loss per Unit Length}
+In the coaxial line, dissipation occurs on both the inner conductor ($\rho = a$) and the outer conductor ($\rho = b$). Using \eqref{eq:Hphi}:
+\begin{itemize}
+    \item At the inner conductor ($\rho = a$): $|\mathbf{H}_\parallel| = |H_\phi(a, z)| = |H_0|$. Integrating over the circumference $2\pi a$:
+    \[
+        \left(-\frac{dP}{dz}\right)_{\text{inner}} = \int_0^{2\pi} \frac{1}{2\sigma\delta} |H_0|^2 \, a \, d\phi = \frac{\pi a |H_0|^2}{\sigma\delta}.
+    \]
+    \item At the outer conductor ($\rho = b$): $|\mathbf{H}_\parallel| = |H_\phi(b, z)| = |H_0| \dfrac{a}{b}$. Integrating over the circumference $2\pi b$:
+    \[
+        \left(-\frac{dP}{dz}\right)_{\text{outer}} = \int_0^{2\pi} \frac{1}{2\sigma\delta} \left(|H_0| \frac{a}{b}\right)^2 b \, d\phi = \frac{\pi a^2 |H_0|^2}{b \sigma\delta}.
+    \]
+\end{itemize}
+Adding both contributions yields the total power loss per unit length along the line:
+\begin{equation}
+    -\frac{dP}{dz} = \frac{\pi a |H_0|^2}{\sigma\delta} + \frac{\pi a^2 |H_0|^2}{b\sigma\delta}
+    = \frac{\pi a^2 |H_0|^2}{\sigma\delta}\left(\frac{1}{a} + \frac{1}{b}\right). \label{eq:dPdz}
+\end{equation}
+
+\subsubsection*{Attenuation Constant $\gamma$}
+Assuming weak attenuation ($\gamma \ll k$) so that the transverse field profile is well-approximated by the lossless TEM fields locally at each $z$, conservation of energy requires that the decrease in transmitted power per unit length equals the power dissipated per unit length:
+\[
+    P(z) = P_0 e^{-2\gamma z} \implies -\frac{dP}{dz} = 2\gamma P(z).
+\]
+Solving for $\gamma$ using our result from Part (a) and \eqref{eq:dPdz}:
+\begin{align*}
+    \gamma &= \frac{-dP/dz}{2P} \\
+           &= \frac{\dfrac{\pi a^2 |H_0|^2}{\sigma\delta}\left(\dfrac{1}{a} + \dfrac{1}{b}\right)}{2\pi a^2 \sqrt{\dfrac{\mu}{\epsilon}} |H_0|^2 \ln\left(\dfrac{b}{a}\right)} \\
+           &= \frac{1}{2\sigma\delta}\sqrt{\frac{\epsilon}{\mu}}\,\frac{\dfrac{1}{a} + \dfrac{1}{b}}{\ln(b/a)}.
+\end{align*}
+\resultbox{%
+    \[
+        \gamma = \frac{1}{2\sigma\delta}\sqrt{\frac{\epsilon}{\mu}}\,\frac{\dfrac{1}{a} + \dfrac{1}{b}}{\ln(b/a)}
+        = \frac{1}{2\sigma\delta}\sqrt{\frac{\epsilon}{\mu}}\,\frac{a + b}{ab\ln(b/a)}.
+    \]
+}
+
+\subsection{Part (c): Characteristic Impedance \texorpdfstring{$Z_0$}{Z0}}
+
+\subsubsection*{Voltage Between the Cylinders}
+Because the TEM mode has $H_z = 0$, the line integral of $\mathbf{E}$ in any transverse plane ($z = \text{const.}$) is path-independent ($\nabla_\perp \times \mathbf{E}_\perp = i\omega\mu H_z \hat{\mathbf{z}} = 0$), so a unique voltage $V(z)$ between the inner and outer conductors is well-defined. Taking the inner conductor at $\rho = a$ to be at higher potential relative to the outer conductor at $\rho = b$ (for positive $E_\rho$):
+\begin{align}
+    V(z) &= -\int_b^a \mathbf{E} \cdot d\boldsymbol{\ell} = \int_a^b E_\rho(\rho, z) \, d\rho \nonumber \\
+         &= \sqrt{\frac{\mu}{\epsilon}} H_0 a e^{ikz} \int_a^b \frac{d\rho}{\rho} \nonumber \\
+         &= \sqrt{\frac{\mu}{\epsilon}} H_0 a \ln\left(\frac{b}{a}\right) e^{ikz}. \label{eq:V_z}
+\end{align}
+
+\subsubsection*{Axial Current on the Conductors}
+At the surface of the inner conductor ($\rho = a$), the outward normal pointing into the dielectric is $\hat{\mathbf{n}} = \hat{\boldsymbol{\rho}}$. By Amp\`ere's law, the effective surface current density is
+\[
+    \mathbf{K}_{\text{inner}} = \hat{\mathbf{n}} \times \mathbf{H}(a, z) = \hat{\boldsymbol{\rho}} \times \left(H_0 e^{ikz} \hat{\boldsymbol{\phi}}\right) = H_0 e^{ikz} \hat{\mathbf{z}}.
+\]
+Integrating around the circumference of the inner conductor gives the total axial current $I(z)$:
+\begin{equation}
+    I(z) = \int_0^{2\pi} K_{\text{inner}, z} \, a \, d\phi = 2\pi a H_0 e^{ikz}. \label{eq:I_z}
+\end{equation}
+(As a check, on the outer conductor $\rho = b$, the inward normal into the dielectric is $\hat{\mathbf{n}} = -\hat{\boldsymbol{\rho}}$, so $\mathbf{K}_{\text{outer}} = (-\hat{\boldsymbol{\rho}}) \times (H_0 \frac{a}{b} e^{ikz}\hat{\boldsymbol{\phi}}) = -H_0 \frac{a}{b} e^{ikz}\hat{\mathbf{z}}$, giving $I_{\text{outer}}(z) = -2\pi b \cdot H_0 \frac{a}{b} e^{ikz} = -I(z)$, equal and opposite as required.)
+
+\subsubsection*{Characteristic Impedance}
+Taking the ratio of \eqref{eq:V_z} to \eqref{eq:I_z}:
+\[
+    Z_0 = \frac{V(z)}{I(z)} = \frac{\sqrt{\dfrac{\mu}{\epsilon}} H_0 a \ln\left(\dfrac{b}{a}\right) e^{ikz}}{2\pi a H_0 e^{ikz}}
+    = \frac{1}{2\pi}\sqrt{\frac{\mu}{\epsilon}}\ln\left(\frac{b}{a}\right).
+\]
+\resultbox{%
+    \[
+        Z_0 = \frac{1}{2\pi}\sqrt{\frac{\mu}{\epsilon}}\ln\left(\frac{b}{a}\right).
+    \]
+}
+
+\subsection{Part (d): Series Resistance \texorpdfstring{$R$}{R} and Inductance \texorpdfstring{$L$}{L} per Unit Length}
+
+\subsubsection*{Series Resistance per Unit Length}
+In transmission-line circuit theory, the time-averaged power dissipated per unit length by a series resistance $R$ carrying harmonic current $I(z) = 2\pi a H_0 e^{ikz}$ is
+\[
+    -\frac{dP}{dz} = \frac{1}{2} R |I|^2.
+\]
+Equating this to the Joule power loss per unit length \eqref{eq:dPdz} found in Part (b), with $|I|^2 = 4\pi^2 a^2 |H_0|^2$:
+\[
+    \frac{1}{2} R \left(4\pi^2 a^2 |H_0|^2\right) = \frac{\pi a^2 |H_0|^2}{\sigma\delta}\left(\frac{1}{a} + \frac{1}{b}\right)
+    \implies R = \frac{1}{2\pi\sigma\delta}\left(\frac{1}{a} + \frac{1}{b}\right).
+\]
+(Equivalently, $R$ is the sum of the surface resistance $R_s = 1/(\sigma\delta)$ divided by the respective circumferences $2\pi a$ and $2\pi b$ of the inner and outer conductors in series: $R = \frac{R_s}{2\pi a} + \frac{R_s}{2\pi b}$. Notice also that the standard circuit formula $\gamma = \frac{R}{2Z_0}$ reproduces Part (b) identically.)
+
+\subsubsection*{Series Inductance per Unit Length}
+The series inductance per unit length $L$ is defined via the time-averaged magnetic energy stored per unit length:
+\[
+    \frac{d\langle U_m \rangle}{dz} = \frac{1}{4} L |I|^2.
+\]
+From electrodynamics, the total time-averaged magnetic energy per unit length receives contributions from the dielectric ($a < \rho < b$) as well as from the magnetic flux penetrating a distance of order $\delta$ into both the inner ($\rho < a$) and outer ($\rho > b$) conductors:
+\[
+    \frac{d\langle U_m \rangle}{dz} = \int_{a < \rho < b} \frac{\mu}{4}|\mathbf{H}|^2 \, dA
+    + \int_{\rho < a} \frac{\mu_c}{4}|\mathbf{H}|^2 \, dA
+    + \int_{\rho > b} \frac{\mu_c}{4}|\mathbf{H}|^2 \, dA.
+\]
+Evaluating each term using \eqref{eq:Hphi} and the exponential skin-depth profile $|\mathbf{H}(\zeta)| = |\mathbf{H}_\parallel(0)|e^{-\zeta/\delta}$ (with $\delta \ll a, b$):
+\begin{enumerate}
+    \item \textbf{Dielectric region ($a < \rho < b$):}
+    \[
+        \int_0^{2\pi} d\phi \int_a^b \frac{\mu}{4} |H_0|^2 \frac{a^2}{\rho^2} \rho\, d\rho
+        = \frac{\pi\mu a^2 |H_0|^2}{2}\ln\left(\frac{b}{a}\right).
+    \]
+    \item \textbf{Inner conductor ($\rho < a$, inward depth $\zeta = a - \rho$):}
+    \[
+        2\pi a \int_0^\infty \frac{\mu_c}{4} |H_0|^2 e^{-2\zeta/\delta}\, d\zeta
+        = 2\pi a \cdot \frac{\mu_c}{4}|H_0|^2 \left(\frac{\delta}{2}\right)
+        = \frac{\pi a \mu_c \delta |H_0|^2}{4}.
+    \]
+    \item \textbf{Outer conductor ($\rho > b$, inward depth $\zeta = \rho - b$):}
+    \[
+        2\pi b \int_0^\infty \frac{\mu_c}{4} \left(|H_0|\frac{a}{b}\right)^2 e^{-2\zeta/\delta}\, d\zeta
+        = 2\pi b \cdot \frac{\mu_c}{4}|H_0|^2 \frac{a^2}{b^2}\left(\frac{\delta}{2}\right)
+        = \frac{\pi a^2 \mu_c \delta |H_0|^2}{4b}.
+    \]
+\end{enumerate}
+Adding all three contributions and equating to $\frac{1}{4}L|I|^2 = \pi^2 a^2 |H_0|^2 L$:
+\[
+    \pi^2 a^2 |H_0|^2 L = \frac{\pi\mu a^2 |H_0|^2}{2}\ln\left(\frac{b}{a}\right)
+    + \frac{\pi a^2 \mu_c \delta |H_0|^2}{4}\left(\frac{1}{a} + \frac{1}{b}\right),
+\]
+which gives
+\[
+    L = \frac{\mu}{2\pi}\ln\left(\frac{b}{a}\right) + \frac{\mu_c \delta}{4\pi}\left(\frac{1}{a} + \frac{1}{b}\right).
+\]
+\resultbox{%
+    \[
+        R = \frac{1}{2\pi\sigma\delta}\left(\frac{1}{a} + \frac{1}{b}\right), \qquad
+        L = \left\{\frac{\mu}{2\pi}\ln\left(\frac{b}{a}\right) + \frac{\mu_c \delta}{4\pi}\left(\frac{1}{a} + \frac{1}{b}\right)\right\}.
+    \]
+}
+(Note that the internal inductance correction $L_{\text{int}} = \frac{\mu_c \delta}{4\pi}\left(\frac{1}{a} + \frac{1}{b}\right)$ corresponds to the reactive part of the surface impedance $Z_s = \frac{1-i}{\sigma\delta} = R_s - i\omega L_s$ with $L_s = \frac{1}{\omega\sigma\delta} = \frac{\mu_c\delta}{2}$, so that $\omega L_{\text{int}} = R$.)
+
+\end{document}
